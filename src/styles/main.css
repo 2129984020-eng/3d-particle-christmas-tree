@@ -1,0 +1,690 @@
+@font-face {
+  font-family: 'Cormorant Garamond';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/cormorant-garamond-latin.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Cormorant Garamond';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url('/fonts/cormorant-garamond-latin.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Cormorant Garamond';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/cormorant-garamond-italic-latin.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Great Vibes';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/great-vibes-latin.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 300;
+  font-display: swap;
+  src: url('/fonts/jetbrains-mono-latin.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/jetbrains-mono-latin.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Space Grotesk';
+  font-style: normal;
+  font-weight: 300;
+  font-display: swap;
+  src: url('/fonts/space-grotesk-latin.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Space Grotesk';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/space-grotesk-latin.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Space Grotesk';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url('/fonts/space-grotesk-latin.woff2') format('woff2');
+}
+
+:root {
+  --bg-obsidian: #03060d;
+  --text-primary: rgba(244, 248, 255, 0.94);
+  --text-secondary: rgba(210, 224, 242, 0.68);
+  --text-muted: rgba(186, 204, 230, 0.44);
+  --surface-glass: rgba(10, 14, 22, 0.56);
+  --surface-glass-strong: rgba(9, 13, 21, 0.82);
+  --border-hairline: rgba(255, 255, 255, 0.13);
+  --border-highlight: rgba(255, 255, 255, 0.25);
+  --accent: #9ad8ff;
+  --ease-cinematic: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body,
+#app {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--bg-obsidian);
+  color: var(--text-primary);
+  font-family: 'Space Grotesk', -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Segoe UI', sans-serif;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: none;
+}
+
+#webgl-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  z-index: 1;
+}
+
+#hud-root {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  pointer-events: none;
+}
+
+/* ==================== De-Plastified Fullscreen Standby Trigger ==================== */
+.standby-overlay {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  padding-bottom: max(46px, calc(env(safe-area-inset-bottom) + 34px));
+  cursor: pointer;
+  pointer-events: auto;
+  transition: opacity 0.55s var(--ease-cinematic);
+}
+
+.standby-overlay.is-hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.standby-whisper {
+  font-family: 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 11px;
+  font-weight: 300;
+  letter-spacing: 0.28em;
+  color: rgba(226, 238, 255, 0.52);
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.85);
+  animation: whisperBreath 3.4s ease-in-out infinite;
+}
+
+/* ==================== Post-Intro Minimal HUD Shell (W-006) ==================== */
+.hud-chrome {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: 1;
+  transition: opacity 0.65s var(--ease-cinematic);
+}
+
+.hud-chrome.is-hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.hud-chrome.is-hidden * {
+  pointer-events: none !important;
+}
+
+/* Top-Right Restrained Micro Pills */
+.top-controls {
+  position: fixed;
+  top: max(20px, env(safe-area-inset-top));
+  right: max(24px, env(safe-area-inset-right));
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  pointer-events: auto;
+}
+
+.hud-pill {
+  height: 32px;
+  padding: 0 13px;
+  border-radius: 999px;
+  border: 1px solid var(--border-hairline);
+  background: var(--surface-glass);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  color: var(--text-secondary);
+  font-family: 'Space Grotesk', 'PingFang SC', sans-serif;
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  white-space: nowrap;
+  flex-shrink: 0;
+  cursor: pointer;
+  transition: border-color 0.25s ease, color 0.25s ease, background-color 0.25s ease, transform 0.22s var(--ease-cinematic);
+}
+
+.hud-pill--icon {
+  width: 32px;
+  padding: 0;
+  justify-content: center;
+}
+
+.hud-pill:hover {
+  border-color: var(--border-highlight);
+  color: var(--text-primary);
+  background: rgba(16, 22, 34, 0.72);
+}
+
+.hud-pill:active {
+  transform: scale(0.95);
+}
+
+.hud-pill.is-active {
+  border-color: color-mix(in srgb, var(--accent) 48%, rgba(255, 255, 255, 0.2));
+  color: var(--text-primary);
+}
+
+.pill-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 10px var(--accent);
+  transition: background-color 0.8s ease, box-shadow 0.8s ease;
+}
+
+/* ==================== Left Translucent Code Poem ==================== */
+.code-poem {
+  position: fixed;
+  left: max(28px, env(safe-area-inset-left));
+  top: 42%;
+  transform: translateY(-50%);
+  max-width: min(350px, 34vw);
+  padding: 12px 16px;
+  border-left: 1px solid color-mix(in srgb, var(--accent) 34%, rgba(255, 255, 255, 0.1));
+  background: linear-gradient(90deg, rgba(6, 10, 18, 0.36) 0%, rgba(6, 10, 18, 0.0) 100%);
+  pointer-events: none;
+  transition: opacity 0.55s var(--ease-cinematic), transform 0.55s var(--ease-cinematic), border-color 0.8s ease;
+}
+
+.code-poem.is-collapsed {
+  opacity: 0;
+  transform: translate(-12px, -50%);
+  pointer-events: none;
+}
+
+.code-poem.is-nebula-hidden {
+  opacity: 0;
+  transform: translate(-10px, -50%);
+  pointer-events: none;
+}
+
+.code-poem__body {
+  font-family: 'JetBrains Mono', 'PingFang SC', monospace;
+  font-size: 12px;
+  line-height: 1.75;
+  color: rgba(232, 241, 255, 0.78);
+  white-space: pre-wrap;
+  word-break: break-word;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.85);
+}
+
+.tok-comment {
+  color: rgba(176, 196, 224, 0.48);
+  font-style: italic;
+}
+
+.tok-kw {
+  color: var(--accent);
+  transition: color 0.8s ease;
+}
+
+.tok-str {
+  color: rgba(248, 232, 198, 0.86);
+}
+
+.poem-cursor {
+  display: inline-block;
+  width: 6px;
+  height: 13px;
+  margin-left: 2px;
+  vertical-align: -2px;
+  background: var(--accent);
+  opacity: 0.8;
+  animation: cursorBlink 1.1s steps(2, start) infinite;
+}
+
+/* ==================== Bottom Frosted Glass Dynamic Capsule ==================== */
+.capsule-dock {
+  position: fixed;
+  left: 50%;
+  bottom: max(22px, env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  pointer-events: auto;
+  transition: opacity 0.75s var(--ease-cinematic), transform 0.5s var(--ease-cinematic);
+}
+
+.capsule-dock.is-idle {
+  opacity: 0.26;
+}
+
+.capsule-dock:hover {
+  opacity: 1 !important;
+}
+
+.music-capsule {
+  height: 46px;
+  padding: 0 8px;
+  border-radius: 999px;
+  border: 1px solid var(--border-hairline);
+  background: var(--surface-glass);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  box-shadow: 0 12px 38px rgba(0, 0, 0, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.cap-nav,
+.cap-play,
+.cap-center {
+  border: none;
+  background: transparent;
+  color: var(--text-primary);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: color 0.22s ease, background-color 0.22s ease, transform 0.2s var(--ease-cinematic);
+}
+
+.cap-nav {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  color: var(--text-secondary);
+}
+
+.cap-nav:hover {
+  color: var(--text-primary);
+  background: rgba(255, 255, 255, 0.07);
+}
+
+.cap-play {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+}
+
+.eq-bars {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 2.5px;
+  height: 14px;
+}
+
+.eq-bars i {
+  display: block;
+  width: 2px;
+  height: 14px;
+  border-radius: 2px;
+  background: var(--accent);
+  transform-origin: bottom center;
+  transform: scaleY(0.2);
+  transition: background-color 0.8s ease;
+}
+
+.cap-play.is-paused .eq-bars i {
+  opacity: 0.45;
+}
+
+.cap-center {
+  padding: 4px 12px 4px 6px;
+  border-radius: 999px;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1px;
+  min-width: 152px;
+  max-width: 224px;
+  text-align: left;
+}
+
+.cap-center:hover {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.cap-title {
+  font-size: 12.5px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+
+.cap-meta {
+  font-family: 'JetBrains Mono', 'PingFang SC', monospace;
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+/* 3-Song Expandable Drawer */
+.playlist-drawer {
+  width: min(312px, calc(100vw - 32px));
+  padding: 6px;
+  border-radius: 18px;
+  border: 1px solid var(--border-hairline);
+  background: var(--surface-glass-strong);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  box-shadow: 0 20px 52px rgba(0, 0, 0, 0.62);
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  opacity: 0;
+  transform: translateY(10px) scale(0.97);
+  pointer-events: none;
+  transition: opacity 0.28s var(--ease-cinematic), transform 0.28s var(--ease-cinematic);
+}
+
+.playlist-drawer.is-open {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  pointer-events: auto;
+}
+
+.playlist-item {
+  width: 100%;
+  border: 1px solid transparent;
+  background: transparent;
+  border-radius: 12px;
+  padding: 9px 11px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  text-align: left;
+  color: var(--text-secondary);
+  transition: background-color 0.22s ease, border-color 0.22s ease, color 0.22s ease;
+}
+
+.playlist-item:hover {
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--text-primary);
+}
+
+.playlist-item.is-active {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.14);
+  color: var(--text-primary);
+}
+
+.pl-idx {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10.5px;
+  color: var(--text-muted);
+}
+
+.pl-info {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.pl-title {
+  font-size: 12.5px;
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.pl-sub {
+  font-size: 10.5px;
+  color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.pl-swatch {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  opacity: 0.85;
+}
+
+/* Discreet Toast & Pure-Cinema Restore Dot */
+.hud-toast {
+  position: fixed;
+  top: max(64px, calc(env(safe-area-inset-top) + 46px));
+  left: 50%;
+  transform: translate(-50%, -8px);
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--border-hairline);
+  background: var(--surface-glass-strong);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  color: var(--text-secondary);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.35s ease, transform 0.35s var(--ease-cinematic);
+}
+
+.hud-toast.is-visible {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+/* Polaroid Focus Floating Bar (generous vertical clearance above music capsule) */
+.polaroid-focus-bar {
+  position: fixed;
+  left: 50%;
+  bottom: max(98px, calc(env(safe-area-inset-bottom) + 92px));
+  transform: translate(-50%, 8px);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 5px 6px 5px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--border-hairline);
+  background: var(--surface-glass-strong);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.35s var(--ease-cinematic), transform 0.35s var(--ease-cinematic);
+}
+
+.polaroid-focus-bar.is-visible {
+  opacity: 1;
+  transform: translate(-50%, 0);
+  pointer-events: auto;
+}
+
+.polaroid-hint {
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+
+.ui-restore-dot {
+  position: fixed;
+  top: max(20px, env(safe-area-inset-top));
+  right: max(22px, env(safe-area-inset-right));
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(10, 14, 22, 0.36);
+  backdrop-filter: blur(8px);
+  cursor: pointer;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.35s ease, border-color 0.25s ease;
+}
+
+.ui-restore-dot::after {
+  content: '';
+  display: block;
+  width: 6px;
+  height: 6px;
+  margin: auto;
+  border-radius: 50%;
+  background: var(--accent);
+  opacity: 0.72;
+}
+
+.ui-restore-dot.is-visible {
+  opacity: 0.45;
+  pointer-events: auto;
+}
+
+.ui-restore-dot.is-visible:hover {
+  opacity: 0.95;
+  border-color: rgba(255, 255, 255, 0.38);
+}
+
+/* ==================== Mobile Portrait Safe-Area Layout ==================== */
+@media (max-width: 760px) {
+  .top-controls {
+    top: max(14px, env(safe-area-inset-top));
+    right: max(14px, env(safe-area-inset-right));
+    gap: 6px;
+  }
+
+  .hud-pill {
+    height: 30px;
+    padding: 0 11px;
+    font-size: 10.5px;
+  }
+
+  .hud-pill--icon {
+    width: 30px;
+    padding: 0;
+  }
+
+  .code-poem {
+    left: max(14px, env(safe-area-inset-left));
+    top: max(54px, calc(env(safe-area-inset-top) + 44px));
+    transform: none;
+    max-width: calc(100vw - 28px);
+    padding: 6px 10px;
+  }
+
+  .code-poem.is-collapsed,
+  .code-poem.is-nebula-hidden {
+    opacity: 0;
+    pointer-events: none;
+    transform: translateX(-10px);
+  }
+
+  .code-poem__body {
+    font-size: 9.6px;
+    line-height: 1.5;
+    white-space: pre;
+  }
+
+  .polaroid-focus-bar {
+    bottom: max(90px, calc(env(safe-area-inset-bottom) + 84px));
+    gap: 8px;
+    padding: 4px 5px 4px 12px;
+    max-width: calc(100vw - 24px);
+  }
+
+  .polaroid-hint {
+    font-size: 10.5px;
+  }
+
+  .capsule-dock {
+    bottom: max(18px, env(safe-area-inset-bottom));
+  }
+
+  .music-capsule {
+    height: 44px;
+    padding: 0 6px;
+  }
+
+  .cap-center {
+    min-width: 132px;
+    max-width: 180px;
+    padding: 4px 8px 4px 5px;
+  }
+
+  .cap-title {
+    font-size: 12px;
+  }
+}
+
+@keyframes whisperBreath {
+  0%,
+  100% {
+    opacity: 0.36;
+  }
+  50% {
+    opacity: 0.72;
+  }
+}
+
+@keyframes cursorBlink {
+  0%,
+  49% {
+    opacity: 0.85;
+  }
+  50%,
+  100% {
+    opacity: 0;
+  }
+}

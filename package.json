@@ -1,0 +1,23 @@
+{
+  "name": "3d-particle-christmas-tree",
+  "version": "1.0.0",
+  "private": false,
+  "type": "module",
+  "description": "Interactive 3D WebGL particle Christmas tree with aurora dome, audio-reactive supernova intro, 6 curated themes, and 3D polaroid memory nebula.",
+  "license": "MIT",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "gsap": "^3.15.1",
+    "postprocessing": "^6.39.6",
+    "three": "^0.172.0"
+  },
+  "devDependencies": {
+    "@types/three": "^0.172.0",
+    "typescript": "^5.7.3",
+    "vite": "^6.1.0"
+  }
+}

@@ -1,0 +1,195 @@
+{
+  "version": 2,
+  "id": "demo-winter-2026",
+  "signature": "Merry Christmas · 2026",
+  "subtitle": "Interactive 3D Particle Christmas Tree",
+  "treeShape": "classic_cone",
+  "topStarStyle": "five_point_flare",
+  "snowParticleType": "fine_snow",
+  "intro": {
+    "beatDropMs": 3600,
+    "teardropEndMs": 2200,
+    "bulletTimeStartMs": 2200,
+    "impactHoldMs": 3600,
+    "chromaBurstMs": 550
+  },
+  "tracks": [
+    {
+      "id": "track-01",
+      "title": "Crystal Music Box",
+      "artist": "kyoXJ Studio · Winter Synth",
+      "src": "audio/01-crystal-musicbox.mp3",
+      "duration": 40,
+      "skinId": "arctic_aurora",
+      "skinLabel": "冰蓝极光雪夜",
+      "showMoon": false,
+      "theme": {
+        "bgTop": "#02040a",
+        "bgHorizon": "#050d1c",
+        "fog": "#050d1c",
+        "treeCore": "#dff4ff",
+        "treePrimary": "#90d2ff",
+        "treeSecondary": "#5b9ad6",
+        "ribbonA": "#e8f6ff",
+        "ribbonB": "#ffffff",
+        "ornament": "#d4f0ff",
+        "auroraA": "#24dfb5",
+        "auroraB": "#6e5ae6",
+        "auroraC": "#3898f8",
+        "lakeTint": "#030710",
+        "shockwave": "#bceaff",
+        "snowColor": "#e8f4ff",
+        "accent": "#9ad8ff",
+        "bloomStrength": 0.42
+      },
+      "codePoem": [
+        "// arctic_aurora.glsl",
+        "const lake = freeze(midnight);",
+        "for (const flake of snow) {",
+        "  lake.keep(flake.light);",
+        "}",
+        "aurora.unfold(3600);",
+        "// 雪落在冰上，光留在水下"
+      ]
+    },
+    {
+      "id": "track-02",
+      "title": "Crimson Winter Strings",
+      "artist": "kyoXJ Studio · Winter Synth",
+      "src": "audio/02-winter-strings.mp3",
+      "duration": 38,
+      "skinId": "crimson_moonlight",
+      "skinLabel": "绯夜月影 · 烛火琉璃",
+      "showMoon": true,
+      "theme": {
+        "bgTop": "#050207",
+        "bgHorizon": "#140712",
+        "fog": "#140712",
+        "treeCore": "#ffe0a8",
+        "treePrimary": "#e2587a",
+        "treeSecondary": "#942b4c",
+        "ribbonA": "#f3aa7e",
+        "ribbonB": "#ea6280",
+        "ornament": "#ffd7a0",
+        "auroraA": "#c8325f",
+        "auroraB": "#5d6fa6",
+        "auroraC": "#e37b58",
+        "lakeTint": "#0b040a",
+        "shockwave": "#ffc096",
+        "snowColor": "#ffe0e8",
+        "accent": "#f5a3b5",
+        "bloomStrength": 0.42
+      },
+      "codePoem": [
+        "// crimson_moonlight.glsl",
+        "const moon = lake.reflect(sky);",
+        "while (wind.isAwake()) {",
+        "  candle.lean(toward(moon));",
+        "}",
+        "// 风过，烛影碰了碰月亮"
+      ]
+    },
+    {
+      "id": "track-03",
+      "title": "Starlight Celesta",
+      "artist": "kyoXJ Studio · Winter Synth",
+      "src": "audio/03-starlight-celesta.mp3",
+      "duration": 38,
+      "skinId": "champagne_jazz",
+      "skinLabel": "香槟熔金 · 爵士微醺夜",
+      "showMoon": false,
+      "theme": {
+        "bgTop": "#050409",
+        "bgHorizon": "#150e1b",
+        "fog": "#150e1b",
+        "treeCore": "#fff2cf",
+        "treePrimary": "#f2c679",
+        "treeSecondary": "#b87e52",
+        "ribbonA": "#fae09e",
+        "ribbonB": "#f0b968",
+        "ornament": "#ffe8ba",
+        "auroraA": "#dba04b",
+        "auroraB": "#754f9e",
+        "auroraC": "#e8bf78",
+        "lakeTint": "#0c0811",
+        "shockwave": "#ffe2a6",
+        "snowColor": "#ffe8b8",
+        "accent": "#f5d08a",
+        "bloomStrength": 0.44
+      },
+      "codePoem": [
+        "// champagne_jazz.glsl",
+        "const glass = pour(starlight);",
+        "on(lastNote, () => {",
+        "  glass.ring(softly);",
+        "});",
+        "// 曲终，杯沿还留着一圈金光"
+      ]
+    }
+  ],
+  "gallery": {
+    "enabled": true,
+    "items": [
+      {
+        "id": "photo-01",
+        "src": "photos/01-aurora-lake.webp",
+        "width": 1200,
+        "height": 1500,
+        "cropY": 0.45,
+        "date": "2026.12.24",
+        "caption": "Aurora Over Frozen Lake",
+        "note": "极光掠过冰湖的午夜，连时间都放慢了半拍。"
+      },
+      {
+        "id": "photo-02",
+        "src": "photos/02-snowy-cabin.webp",
+        "width": 1200,
+        "height": 1500,
+        "cropY": 0.5,
+        "date": "2026.12.24",
+        "caption": "Warm Cabin in Snowfall",
+        "note": "大雪落满松林时，总有一盏暖灯亮在窗前。"
+      },
+      {
+        "id": "photo-03",
+        "src": "photos/03-crescent-sea.webp",
+        "width": 1200,
+        "height": 1500,
+        "cropY": 0.42,
+        "date": "2026.12.25",
+        "caption": "Crescent Moon & Starlight",
+        "note": "弯月悬在星海之上，把整个冬夜照得很轻。"
+      },
+      {
+        "id": "photo-04",
+        "src": "photos/04-pine-lanterns.webp",
+        "width": 1200,
+        "height": 1500,
+        "cropY": 0.48,
+        "date": "2026.12.25",
+        "caption": "Lanterns Among Pines",
+        "note": "穿过覆雪的松林小径，每个转弯都有微光。"
+      },
+      {
+        "id": "photo-05",
+        "src": "photos/05-winter-cocoa.webp",
+        "width": 1200,
+        "height": 1500,
+        "cropY": 0.5,
+        "date": "2026.12.25",
+        "caption": "Cocoa by the Frosted Window",
+        "note": "窗外落雪，窗里起雾，热可可刚好暖手。"
+      },
+      {
+        "id": "photo-06",
+        "src": "photos/06-midnight-card.webp",
+        "width": 1200,
+        "height": 1500,
+        "cropY": 0.5,
+        "date": "2026.12.25",
+        "caption": "Merry Christmas · 2026",
+        "note": "愿这一整年的星光与温柔，都如期降临。"
+      }
+    ]
+  }
+}
